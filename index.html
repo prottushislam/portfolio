@@ -1,271 +1,412 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f2">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prottush Islam | Growth, Product & Child Rights</title>
-  <meta name="description" content="Prottush Islam is a Computer Science student, two-time founder, and growth professional with experience in AI startups, community building, and child rights advocacy.">
-  <meta property="og:title" content="Prottush Islam | Growth, Product & Child Rights">
-  <meta property="og:description" content="Founder of Perseva and Amar Online School. Growth experience at YC S26 startup. Child rights advocate.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f7f8f2'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='bold' font-size='32' text-anchor='middle' fill='%23315747'%3Ep%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="script.js"></script>
+  <meta name="description" content="Computer Science student and two-time founder. Building Perseva. Growth experience at YC S26. Child rights advocate.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #111111;
+      --muted: #666666;
+      --line: #e5e5e5;
+      --accent: #2f4a42;
+      --accent-light: #e8f0ed;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    nav { display: flex; gap: 28px; font-size: 0.9rem; }
+    nav a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+    .btn-primary:hover { background: #243b34; }
+    .btn-outline {
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .btn-outline:hover { background: #f5f5f5; }
+
+    .hero {
+      padding: 80px 0 60px;
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(3.5rem, 7vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 16px 0 20px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero p.lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    section { padding: 70px 0; }
+    section h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 36px;
+      gap: 24px;
+    }
+    .section-header p { color: var(--muted); max-width: 320px; font-size: 0.95rem; }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 32px;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+    .experience-item:last-child { border-bottom: 1px solid var(--line); }
+    .exp-date { font-size: 0.875rem; color: var(--muted); }
+    .exp-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+    .experience-item h3 { font-size: 1.25rem; font-weight: 600; margin-bottom: 4px; }
+    .org { color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+    .experience-item p { color: var(--muted); font-size: 0.95rem; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .skill-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .skill-card p { font-size: 0.875rem; color: var(--muted); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .project-card h3 { font-size: 1.2rem; font-weight: 600; margin: 8px 0 10px; }
+    .project-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span {
+      font-size: 0.75rem;
+      background: #f5f5f5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #555;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about p { color: var(--muted); margin-bottom: 16px; }
+    .edu-item { margin-top: 20px; }
+    .edu-item strong { display: block; }
+    .edu-item span { font-size: 0.875rem; color: var(--muted); }
+
+    .contact {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 48px;
+    }
+    .contact h2 { margin-bottom: 12px; }
+    .contact-email {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 16px 0 24px;
+      display: inline-block;
+    }
+    .contact-email:hover { color: var(--accent); }
+
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.875rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      .experience-item, .about-grid, .section-header {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .hero { padding: 48px 0 40px; }
+      .contact { padding: 32px 24px; }
+    }
+  </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <a class="brand" href="#home" aria-label="Prottush Islam home"><span class="brand-mark">prottush</span></a>
-  <a class="header-talk button button-outline" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
-  <nav id="navigation" aria-label="Main navigation">
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#recognition">Recognition</a>
-    <a href="#work">Initiatives</a>
-    <a href="#about">About</a>
-  </nav>
-</header>
-<main id="main">
-  <section id="home" class="hero section-wrap">
-    <div class="hero-top"><span class="eyebrow">GROWTH · PRODUCT · CHILD RIGHTS</span></div>
-    <div class="hero-content">
-      <div class="hero-copy">
-        <p class="intro">Hi, I’m Prottush Islam.</p>
-        <h1>Growth with<br><span class="serif">purpose.</span></h1>
-        <p class="hero-description">Computer Science student and two-time founder. Building Perseva while leading youth education and child rights initiatives since 2021. Experience at the intersection of AI startups and growth.</p>
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="logo">prottush</a>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Initiatives</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-outline">Let’s talk</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Growth · Product · Child Rights</p>
+        <h1>Growth with<br><em>purpose.</em></h1>
+        <p class="lead">Computer Science student and two-time founder. Building Perseva while leading youth education and child rights initiatives since 2021.</p>
         <div class="hero-actions">
-          <a class="button button-yellow" href="#experience">View experience</a>
-          <a class="button button-outline" href="#contact">Get in touch</a>
+          <a href="#experience" class="btn btn-primary">View experience</a>
+          <a href="https://perseva.vercel.app" target="_blank" class="btn btn-outline">Explore Perseva ↗</a>
         </div>
       </div>
-      <aside class="hero-panel" aria-labelledby="focus-heading">
-        <div class="panel-top"><h2 id="focus-heading">CURRENT FOCUS</h2><span class="mini-mark" aria-hidden="true">✳</span></div>
-        <div class="milestone-body">
-          <div class="milestone-value" style="font-size: clamp(3rem, 5vw, 4.5rem); letter-spacing: -0.04em;">Perseva</div>
-          <div class="milestone-description">
-            <p class="milestone-result">Founder & Product Lead</p>
-            <p class="milestone-context">Student study companion. Building with purpose.</p>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">01 / Experience</p>
+            <h2>Initiative meets experience.</h2>
+          </div>
+          <p>From founding products to supporting growth at YC-backed startups.</p>
+        </div>
+
+        <div class="experience-item">
+          <div class="exp-date">Oct 2026 — Present<br><span class="exp-tag">PRODUCT & GROWTH</span></div>
+          <div>
+            <h3>Founder & Product Lead</h3>
+            <div class="org">Perseva</div>
+            <p>Lead product vision, roadmap, and go-to-market strategy. Drive early user acquisition and community-led growth for a student study companion app.</p>
           </div>
         </div>
-        <a class="milestone-link" href="https://perseva.vercel.app" target="_blank" rel="noopener noreferrer"><span>Explore Perseva</span><span class="milestone-handle">perseva.vercel.app</span></a>
-      </aside>
-    </div>
-    <div class="hero-footer">
-      <p>Founder & Product Lead <span>Perseva · Present</span></p>
-      <p>Founder, Amar Online School <span>Since 2021</span></p>
-      <a href="#experience" class="scroll-link">Explore my experience <span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-  <div class="focus-strip" aria-label="Focus areas">
-    <span>Product & Growth</span><span aria-hidden="true">✳</span>
-    <span>Community Building</span><span aria-hidden="true">✳</span>
-    <span>Child Rights</span><span aria-hidden="true">✳</span>
-  </div>
 
-  <section id="experience" class="experience section-wrap">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">01 / RELEVANT EXPERIENCE</p>
-        <h2>Initiative meets<br><span class="serif">experience.</span></h2>
-      </div>
-      <p>From founding products to supporting growth at YC-backed startups and leading community initiatives.</p>
-    </div>
-    <div class="experience-list">
-      <article class="experience-row">
-        <div class="experience-date">Oct 2026 — Present<span class="role-tag">PRODUCT & GROWTH</span></div>
-        <div class="experience-body">
-          <h3>Founder & Product Lead</h3>
-          <p class="organisation">Perseva</p>
-          <p>Lead product vision, roadmap, and go-to-market strategy. Drive early user acquisition and community-led growth for a student study companion app.</p>
-        </div>
-        <span class="experience-number" aria-hidden="true">01</span>
-      </article>
-      <article class="experience-row">
-        <div class="experience-date">Aug 2026 — Sep 2026<span class="role-tag">STARTUP GROWTH</span></div>
-        <div class="experience-body">
-          <h3>Growth Intern</h3>
-          <p class="organisation">Moonshot <span class="yc-tag">YC S26</span></p>
-          <p>Supported growth through outreach, market research, and user acquisition. Worked with AI tools and automation to accelerate workflows.</p>
-        </div>
-        <span class="experience-number" aria-hidden="true">02</span>
-      </article>
-      <article class="experience-row">
-        <div class="experience-date">Dec 2021 — Present<span class="role-tag">COMMUNITY & LEADERSHIP</span></div>
-        <div class="experience-body">
-          <h3>Founder & CEO</h3>
-          <p class="organisation">Amar Online School — AOS</p>
-          <p>Built and run an online learning initiative educating students of all ages in Bangladesh. Organised competitions and awareness projects on human rights, child rights, and general knowledge. Manage outreach, content, volunteers, and operations.</p>
-        </div>
-        <span class="experience-number" aria-hidden="true">03</span>
-      </article>
-      <article class="experience-row">
-        <div class="experience-date">Oct 2022 — Jun 2024<span class="role-tag">CHILD RIGHTS</span></div>
-        <div class="experience-body">
-          <h3>Child Advisor</h3>
-          <p class="organisation">Terre des Hommes</p>
-          <p>Represented the voices of children in child rights discussions and advocacy. Contributed youth perspectives to programs and awareness efforts.</p>
-        </div>
-        <span class="experience-number" aria-hidden="true">04</span>
-      </article>
-    </div>
-  </section>
-
-  <section id="skills" class="capabilities section-wrap" aria-labelledby="capabilities-title">
-    <div class="capability-intro">
-      <p class="eyebrow">02 / CORE SKILLS</p>
-      <h2 id="capabilities-title">How I can<br><span class="serif">contribute.</span></h2>
-      <p>For teams looking to build products, reach users, and create meaningful community impact.</p>
-    </div>
-    <div class="skill-list">
-      <div><span>01</span><h3>Growth Marketing</h3><p>User acquisition & outreach</p></div>
-      <div><span>02</span><h3>Product Management</h3><p>Vision, roadmap & GTM</p></div>
-      <div><span>03</span><h3>Content Strategy</h3><p>Planning with purpose</p></div>
-      <div><span>04</span><h3>Copywriting</h3><p>Clear, audience-focused writing</p></div>
-      <div><span>05</span><h3>AI Tools & Automation</h3><p>Research & workflow acceleration</p></div>
-      <div><span>06</span><h3>Community Outreach</h3><p>Connecting people & initiatives</p></div>
-      <div><span>07</span><h3>Project Management</h3><p>From plan to execution</p></div>
-      <div><span>08</span><h3>React.js</h3><p>Building web experiences</p></div>
-    </div>
-  </section>
-
-  <section id="recognition" class="recognition section-wrap" aria-labelledby="recognition-title">
-    <div>
-      <p class="eyebrow">03 / RECOGNITION</p>
-      <h2 id="recognition-title">Award <span class="serif">nominations.</span></h2>
-    </div>
-    <div class="award-list">
-      <article>
-        <span class="award-year">2023</span>
-        <div>
-          <span class="award-status">NOMINEE</span>
-          <h3>UNICEF Meena Media Awards</h3>
-          <p>UNICEF Bangladesh</p>
-        </div>
-      </article>
-      <article>
-        <span class="award-year">2022</span>
-        <div>
-          <span class="award-status">NOMINEE</span>
-          <h3>International Children’s Peace Prize</h3>
-          <p>KidsRights</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="work" class="work section-wrap" aria-labelledby="work-heading">
-    <div class="section-heading">
-      <div>
-        <p class="eyebrow">04 / COMMUNITY INITIATIVES</p>
-        <h2 id="work-heading">Small ideas.<br><span class="serif">Shared purpose.</span></h2>
-      </div>
-      <p>Education and awareness projects organised to bring students together and make learning participatory.</p>
-    </div>
-    <div class="projects">
-      <article class="project">
-        <div class="project-label"><span class="project-index">01</span><span>HUMAN RIGHTS</span></div>
-        <h3>Human Rights Quiz & Essay Competition</h3>
-        <p class="project-description">Organised an online quiz and essay competition teaching students of all ages about human rights and social responsibility.</p>
-        <div class="project-tags"><span>Event organisation</span><span>Community outreach</span></div>
-        <details>
-          <summary><span>Project details</span><span class="plus" aria-hidden="true">+</span></summary>
-          <div class="project-detail">
-            <p class="detail-label">MY ROLE</p>
-            <p>Organised the online quiz and essay competition for students of all ages.</p>
-            <p class="detail-label">THE IDEA</p>
-            <p>Give students a space to learn, reflect and express their understanding of human rights.</p>
+        <div class="experience-item">
+          <div class="exp-date">Aug 2026 — Sep 2026<br><span class="exp-tag">STARTUP GROWTH</span></div>
+          <div>
+            <h3>Growth Intern</h3>
+            <div class="org">Moonshot · YC S26</div>
+            <p>Supported growth through outreach, market research, and user acquisition. Worked with AI tools and automation to accelerate workflows.</p>
           </div>
-        </details>
-      </article>
-      <article class="project">
-        <div class="project-label"><span class="project-index">02</span><span>CHILD RIGHTS</span></div>
-        <h3>UNCRC Awareness Project</h3>
-        <p class="project-description">Ran an online awareness project educating children about their rights, encouraging them to speak up, and helping them share knowledge with others.</p>
-        <div class="project-tags"><span>Awareness content</span><span>Community education</span></div>
-        <details>
-          <summary><span>Project details</span><span class="plus" aria-hidden="true">+</span></summary>
-          <div class="project-detail">
-            <p class="detail-label">MY ROLE</p>
-            <p>Organised an online project about the United Nations Convention on the Rights of the Child (UNCRC).</p>
-            <p class="detail-label">THE IDEA</p>
-            <p>Help children understand their rights and share that knowledge with others.</p>
-          </div>
-        </details>
-      </article>
-      <article class="project">
-        <div class="project-label"><span class="project-index">03</span><span>STUDENT LEARNING</span></div>
-        <h3>General Knowledge Competition</h3>
-        <p class="project-description">Organised a competition helping students learn about national and international topics beyond the classroom.</p>
-        <div class="project-tags"><span>Project management</span><span>Student engagement</span></div>
-        <details>
-          <summary><span>Project details</span><span class="plus" aria-hidden="true">+</span></summary>
-          <div class="project-detail">
-            <p class="detail-label">MY ROLE</p>
-            <p>Organised a general knowledge competition for students.</p>
-            <p class="detail-label">THE IDEA</p>
-            <p>Encourage curiosity about the wider world through a participatory learning experience.</p>
-          </div>
-        </details>
-      </article>
-    </div>
-  </section>
+        </div>
 
-  <section id="about" class="about section-wrap">
-    <div class="about-copy">
-      <p class="eyebrow">05 / ABOUT & EDUCATION</p>
-      <h2>Curious about tech.<br><span class="serif">Committed to people.</span></h2>
-      <p>Computer Science student and two-time founder with hands-on experience in growth, user acquisition, outreach, and community building. Led youth-focused education and child rights initiatives since 2021, now working at the intersection of AI startups and growth. Internationally recognized for child advocacy work.</p>
-      <p>Currently founding Perseva while continuing to run Amar Online School. Interested in roles where product, growth, research, and community can create useful connections.</p>
-      <div id="education" class="education">
-        <h3>Education</h3>
-        <div><strong>Bachelor of Science in Computer Science</strong><span>University of the People · Expected 2030</span></div>
-        <div><strong>Higher Secondary Certificate</strong><span>Sherpur Government College · Sep 2023 – Aug 2025</span></div>
-      </div>
-    </div>
-    <aside class="resume-card" aria-labelledby="resume-heading">
-      <div class="resume-header">
-        <span class="resume-file" aria-hidden="true">
-          <svg width="26" height="30" viewBox="0 0 26 30" fill="none"><path d="M5 1h10l7 7v21H5V1Z" stroke="currentColor" stroke-width="1.5"/><path d="M15 1v8h7M9 15h9M9 20h9M9 25h6" stroke="currentColor" stroke-width="1.5"/></svg>
-        </span>
-        <div>
-          <h3 id="resume-heading">Résumé</h3>
-          <p>Prottush Islam <span>· PDF</span></p>
+        <div class="experience-item">
+          <div class="exp-date">Dec 2021 — Present<br><span class="exp-tag">COMMUNITY</span></div>
+          <div>
+            <h3>Founder & CEO</h3>
+            <div class="org">Amar Online School</div>
+            <p>Built and run an online learning initiative educating students of all ages in Bangladesh. Organised competitions and awareness projects on human rights, child rights, and general knowledge.</p>
+          </div>
         </div>
-      </div>
-      <p class="resume-description">My experience, skills and education in one place. Download the latest version.</p>
-      <div class="resume-actions">
-        <a class="button button-yellow" href="https://github.com/prottushislam/portfolio/blob/main/assets/prottush-islam-resume.pdf" target="_blank" rel="noopener noreferrer">View résumé <span aria-hidden="true">↗</span></a>
-      </div>
-    </aside>
-  </section>
 
-  <section id="contact" class="contact section-wrap" aria-labelledby="contact-heading">
-    <div class="contact-grid">
-      <div class="contact-intro">
-        <p class="eyebrow">06 / GET IN TOUCH</p>
-        <h2 id="contact-heading">Let’s work<br><span class="serif">together.</span></h2>
-        <p>Open to growth, product, and research opportunities with AI and early-stage startup teams, as well as community impact work.</p>
-      </div>
-      <div class="contact-main">
-        <span class="contact-label">START A CONVERSATION</span>
-        <a class="contact-email" href="mailto:prottushislam17@gmail.com">prottushislam17@gmail.com</a>
-        <div class="contact-actions">
-          <a class="button button-yellow" href="mailto:prottushislam17@gmail.com">Email me</a>
-        </div>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/prottushislam" target="_blank" rel="noopener noreferrer"><span class="social-symbol" aria-hidden="true">in</span>LinkedIn</a>
-          <a href="https://x.com/prottush0" target="_blank" rel="noopener noreferrer"><span class="social-symbol" aria-hidden="true">𝕏</span>X / Twitter</a>
+        <div class="experience-item">
+          <div class="exp-date">Oct 2022 — Jun 2024<br><span class="exp-tag">CHILD RIGHTS</span></div>
+          <div>
+            <h3>Child Advisor</h3>
+            <div class="org">Terre des Hommes</div>
+            <p>Represented the voices of children in child rights discussions and advocacy. Contributed youth perspectives to programs and awareness efforts.</p>
+          </div>
         </div>
       </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">02 / Skills</p>
+            <h2>How I can contribute.</h2>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-card"><h3>Growth Marketing</h3><p>User acquisition & outreach</p></div>
+          <div class="skill-card"><h3>Product Management</h3><p>Vision, roadmap & GTM</p></div>
+          <div class="skill-card"><h3>Content Strategy</h3><p>Planning with purpose</p></div>
+          <div class="skill-card"><h3>Copywriting</h3><p>Clear, audience-focused writing</p></div>
+          <div class="skill-card"><h3>AI Tools & Automation</h3><p>Research & workflow acceleration</p></div>
+          <div class="skill-card"><h3>Community Outreach</h3><p>Connecting people & initiatives</p></div>
+          <div class="skill-card"><h3>Project Management</h3><p>From plan to execution</p></div>
+          <div class="skill-card"><h3>React.js</h3><p>Building web experiences</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">03 / Initiatives</p>
+            <h2>Small ideas. Shared purpose.</h2>
+          </div>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card">
+            <p class="eyebrow">HUMAN RIGHTS</p>
+            <h3>Human Rights Quiz & Essay Competition</h3>
+            <p>Organised an online quiz and essay competition teaching students of all ages about human rights and social responsibility.</p>
+            <div class="tags"><span>Event organisation</span><span>Community outreach</span></div>
+          </div>
+          <div class="project-card">
+            <p class="eyebrow">CHILD RIGHTS</p>
+            <h3>UNCRC Awareness Project</h3>
+            <p>Ran an online awareness project educating children about their rights and encouraging them to speak up and share knowledge.</p>
+            <div class="tags"><span>Awareness</span><span>Education</span></div>
+          </div>
+          <div class="project-card">
+            <p class="eyebrow">STUDENT LEARNING</p>
+            <h3>General Knowledge Competition</h3>
+            <p>Organised a competition helping students learn about national and international topics beyond the classroom.</p>
+            <div class="tags"><span>Project management</span><span>Engagement</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <p class="eyebrow">04 / About</p>
+            <h2>Curious about tech. Committed to people.</h2>
+            <p>Computer Science student and two-time founder with hands-on experience in growth, user acquisition, outreach, and community building. Led youth-focused education and child rights initiatives since 2021.</p>
+            <p>Currently founding Perseva while continuing to run Amar Online School. Interested in roles where product, growth, and community can create useful connections.</p>
+            <div class="edu-item">
+              <strong>BSc in Computer Science</strong>
+              <span>University of the People · Expected 2030</span>
+            </div>
+            <div class="edu-item">
+              <strong>Higher Secondary Certificate</strong>
+              <span>Sherpur Government College · 2023–2025</span>
+            </div>
+          </div>
+          <div>
+            <p class="eyebrow">Recognition</p>
+            <div style="margin-top: 16px;">
+              <div style="margin-bottom: 16px;">
+                <div style="font-weight: 600;">UNICEF Meena Media Awards</div>
+                <div style="font-size: 0.875rem; color: var(--muted);">Nominee · 2023 · UNICEF Bangladesh</div>
+              </div>
+              <div>
+                <div style="font-weight: 600;">International Children’s Peace Prize</div>
+                <div style="font-size: 0.875rem; color: var(--muted);">Nominee · 2022 · KidsRights</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <p class="eyebrow">05 / Contact</p>
+          <h2>Let’s work together.</h2>
+          <p style="color: var(--muted); max-width: 400px; margin-top: 8px;">Open to growth, product, and research opportunities with AI and early-stage startup teams.</p>
+          <a href="mailto:prottushislam17@gmail.com" class="contact-email">prottushislam17@gmail.com</a>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="mailto:prottushislam17@gmail.com" class="btn btn-primary">Email me</a>
+            <a href="https://www.linkedin.com/in/prottushislam" target="_blank" class="btn btn-outline">LinkedIn</a>
+            <a href="https://x.com/prottush0" target="_blank" class="btn btn-outline">X / Twitter</a>
+          </div>
+          <p style="margin-top: 24px; font-size: 0.875rem; color: var(--muted);">Sherpur, Mymensingh, Bangladesh</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; width: 100%;">
+      <span>© 2026 Prottush Islam</span>
+      <a href="#">Back to top ↑</a>
     </div>
-    <div class="contact-meta">
-      <span>Sherpur, Mymensingh, Bangladesh</span>
-    </div>
-  </section>
-</main>
-<footer class="site-footer">
-  <a class="brand-mark" href="#home" aria-label="Back to top">prottush</a>
-  <span>© <span id="year">2026</span> Prottush Islam</span>
-  <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
-</footer>
+  </footer>
 </body>
 </html>
